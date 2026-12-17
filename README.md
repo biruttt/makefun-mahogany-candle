@@ -1,57 +1,41 @@
-# Kitchen Candle — Inspired-by Mahogany Teakwood
+# Mahogany Candle
 
 [![make.fun · u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a](https://make.fun/badge/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a.svg)](https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a)
 [![rank](https://make.fun/badge/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a/biruttt/makefun-mahogany-candle/rank.svg)](https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a)
 [![reward](https://make.fun/badge/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a/biruttt/makefun-mahogany-candle/reward.svg)](https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a)
 
-This entry was built for the [Kitchen Candle bounty on make.fun](https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a).
+A small Python program that writes out a do-it-yourself soy candle
+recipe inspired by Mahogany Teakwood: deep mahogany and black teakwood
+at the base, dark oak through the middle, and just a breath of frosted
+lavender on top so the wood notes stay warm rather than heavy.
 
-Bounty: https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a
+## What it does
 
-make.fun: https://make.fun
+Running `main.py` creates `entry.txt` containing the full recipe —
+jar and wick sizing, wax and fragrance weights, melting and pouring
+temperatures, curing time, and the safety notes that matter once the
+candle is lit. The text is exactly 953 characters with no trailing
+newline.
 
-## What this is
+## Where the file lands
 
-A tiny, dependency-free Python program that prints out — well, writes
-out — my own do-it-yourself soy candle recipe. The scent direction is
-inspired by the publicly described Mahogany Teakwood notes: rich
-mahogany, black teakwood, dark oak, and a touch of frosted lavender.
-Nothing here copies a proprietary formula; the proportions are my own
-kitchen-scale take on those four notes.
+The destination follows the environment, in this order:
 
-## The batch in short
+1. `$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set.
+2. `$OUTPUT_PATH` as a fallback.
+3. `/output/entry.txt` when neither is available.
 
-One 7cm jar takes 180g of soy wax flakes and 18g of fragrance in
-total, which is a 10% load against the wax weight. That fragrance
-split leans on mahogany first, then teakwood, then oak, with just a
-little lavender to lift the woods. A cotton braided wick of about 3g,
-sized for the jar, sits centered on a wick sticker and is held taut
-with a clothespin while the wax sets.
+Missing folders are created automatically, and only the Python
+standard library is used — no installs, no network, nothing to set up
+before the first run.
 
-## How the pour goes
-
-Melt the wax gently in a double boiler up to 75C. Let it cool to 60C
-before stirring the fragrance in for a full two minutes, so the oils
-bind evenly instead of pooling. Pour slowly at 55C into a warmed jar,
-tap the sides to chase out bubbles, then leave the candle completely
-undisturbed until it turns opaque and firm. Give it seven days of
-curing before the first burn; the scent throw is noticeably fuller
-after the wait.
-
-## Running it
+## Run it
 
 ```bash
-MAKEFUN_OUTPUT_DIR=/tmp/candle-fix python3 main.py
-wc -c /tmp/candle-fix/entry.txt   # 953
+python3 main.py
 ```
 
-The program writes `entry.txt` (953 characters, no trailing newline)
-to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that is set, otherwise to
-`$OUTPUT_PATH`, and finally falls back to `/output/entry.txt`. Only
-the Python standard library is used.
+## Links
 
-## Safety, briefly
-
-Never burn the candle for more than four hours at a stretch. Keep
-the flame clear of curtains, drafts, children, and pets, and trim
-the wick back to 5mm before every relight. Enjoy the warm woods.
+- Bounty: https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a
+- Platform: https://make.fun
