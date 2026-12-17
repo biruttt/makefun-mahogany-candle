@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""Kitchen Candle: an original inspired-by Mahogany Teakwood DIY recipe.
+"""Write an original inspired-by Mahogany Teakwood candle recipe.
 
-Writes one text entry (max 1000 characters, UTF-8, no trailing newline)
-to OUTPUT_PATH, else MAKEFUN_OUTPUT_DIR/entry.txt, else /output/entry.txt.
-The recipe is built only from public scent notes: rich mahogany, black
-teakwood, dark oak, and frosted lavender. It is not a proprietary formula.
+The text is a compact DIY entry built from public scent notes only.
+It goes to OUTPUT_PATH, else MAKEFUN_OUTPUT_DIR/entry.txt, else
+/output/entry.txt, as UTF-8 with no trailing newline.
 """
 
 import os
 from pathlib import Path
 
-# Fragrance split check: 7g + 5g + 4g + 2g = 18g = 10% of the 180g wax.
+# Oil split: 7g + 5g + 4g + 2g = 18g, which is 10% of 180g soy wax.
 
 
-def build_entry() -> str:
-    """Compose the candle recipe text, keeping it under 1000 characters."""
+def entry_text() -> str:
+    """Return the recipe exactly as it should be submitted."""
     lines = [
         "Kitchen Candle: Inspired-by Mahogany Teakwood (original DIY recipe)",
         "Built only from public notes: rich mahogany, black teakwood,",
@@ -40,21 +39,21 @@ def build_entry() -> str:
     return "\n".join(lines)
 
 
-def resolve_output_path() -> Path:
+def output_path() -> Path:
     explicit = os.environ.get("OUTPUT_PATH")
     if explicit:
         return Path(explicit)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if output_dir:
-        return Path(output_dir) / "entry.txt"
+    directory = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if directory:
+        return Path(directory) / "entry.txt"
     return Path("/output/entry.txt")
 
 
 def main() -> None:
-    text = build_entry()
-    assert len(text) <= 1000, f"entry too long: {len(text)} chars"
-    assert not text.endswith("\n"), "entry must not end with a newline"
-    target = resolve_output_path()
+    text = entry_text()
+    assert len(text) <= 1000
+    assert not text.endswith("\n")
+    target = output_path()
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
 
