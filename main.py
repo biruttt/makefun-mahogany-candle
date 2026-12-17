@@ -59,13 +59,17 @@ def build_text():
 
 
 def destination():
-    """Pick the output file from the environment, with fallbacks."""
-    explicit = os.environ.get("OUTPUT_PATH")
-    if explicit:
-        return Path(explicit)
+    """Pick the output file from the environment, with fallbacks.
+
+    Priority: $MAKEFUN_OUTPUT_DIR/entry.txt first, then $OUTPUT_PATH,
+    and finally /output/entry.txt.
+    """
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
         return Path(output_dir) / "entry.txt"
+    explicit = os.environ.get("OUTPUT_PATH")
+    if explicit:
+        return Path(explicit)
     return Path("/output/entry.txt")
 
 

@@ -6,6 +6,10 @@
 
 This entry was built for the [Kitchen Candle bounty on make.fun](https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a).
 
+Bounty: https://make.fun/bounty/u-jackxyz72-kitchen-candle-an-inspired-by-mahogany-acf1684a
+
+make.fun: https://make.fun
+
 ## What this is
 
 A tiny, dependency-free Python program that prints out — well, writes
@@ -37,14 +41,14 @@ after the wait.
 ## Running it
 
 ```bash
-MAKEFUN_OUTPUT_DIR=/tmp/candle-test3 python3 main.py
-wc -c /tmp/candle-test3/entry.txt   # 953
+MAKEFUN_OUTPUT_DIR=/tmp/candle-fix python3 main.py
+wc -c /tmp/candle-fix/entry.txt   # 953
 ```
 
 The program writes `entry.txt` (953 characters, no trailing newline)
-to `$OUTPUT_PATH` when that is set, otherwise to
-`$MAKEFUN_OUTPUT_DIR/entry.txt`, and finally falls back to
-`/output/entry.txt`. Only the Python standard library is used.
+to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that is set, otherwise to
+`$OUTPUT_PATH`, and finally falls back to `/output/entry.txt`. Only
+the Python standard library is used.
 
 ## Safety, briefly
 
