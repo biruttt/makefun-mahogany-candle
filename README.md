@@ -54,4 +54,4 @@ the Python standard library is used.
 
 Never burn the candle for more than four hours at a stretch. Keep
 the flame clear of curtains, drafts, children, and pets, and trim
-the wick back to 5mm before every relight. Enjoy the woods.
+the wick back to 5mm before every relight. Enjoy the warm woods.
